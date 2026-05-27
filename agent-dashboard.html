@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Dashboard</title>
+
+<link
+rel="stylesheet"
+href="style.css"
+/>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="top-bar">
+
+<div>
+
+<p class="hello">
+Hello,
+</p>
+
+<h1 id="welcomeName">
+Agent
+</h1>
+
+</div>
+
+<div class="top-actions">
+
+<button
+class="mark-btn"
+onclick="markAttendance()"
+>
+
+<i class="fa-solid fa-user-check"></i>
+
+Mark
+
+</button>
+
+<button
+class="logout-btn"
+onclick="logout()"
+>
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div
+class="begin-card"
+onclick="beginWork()"
+>
+
+<div>
+
+<h2>
+Begin Work
+</h2>
+
+<p>
+Start capturing property details
+</p>
+
+</div>
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<div class="icon-circle blue-bg">
+<i class="fa-solid fa-calendar-day"></i>
+</div>
+
+<h2 id="todayEntries">0</h2>
+
+<p>Today's Entries</p>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon-circle green-bg">
+<i class="fa-solid fa-calendar-check"></i>
+</div>
+
+<h2 id="monthEntries">0</h2>
+
+<p>This Month</p>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon-circle orange-bg">
+<i class="fa-solid fa-user-check"></i>
+</div>
+
+<h2 id="activeDaysCount">0</h2>
+
+<p>Active Days</p>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon-circle purple-bg">
+<i class="fa-solid fa-building"></i>
+</div>
+
+<h2 id="totalEntries">0</h2>
+
+<p>Total Entries</p>
+
+</div>
+
+</div>
+
+<!-- CLASSIFICATION -->
+
+<div class="analytics-card">
+
+<h3>
+Classification Breakdown
+</h3>
+
+<div class="classification-grid">
+
+<div class="class-box">
+
+<div class="class-icon blue-bg">
+
+<i class="fa-solid fa-house"></i>
+
+</div>
+
+<h2 id="residentialCount">
+0
+</h2>
+
+<p>
+Residential
+</p>
+
+</div>
+
+<div class="class-box">
+
+<div class="class-icon green-bg">
+
+<i class="fa-solid fa-building"></i>
+
+</div>
+
+<h2 id="commercialCount">
+0
+</h2>
+
+<p>
+Commercial
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LOCALITY -->
+
+<div class="analytics-card">
+
+<h3>
+Locality Wise Count
+</h3>
+
+<div id="localityData"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+function updateDashboard() {
+
+const entries =
+JSON.parse(
+localStorage.getItem("entries") || "[]"
+);
+
+let residential = 0;
+let commercial = 0;
+
+const localityMap = {};
+
+entries.forEach((entry) => {
+
+if (
+entry.category === "Residential"
+) {
+
+residential++;
+
+}
+
+if (
+entry.category === "Commercial"
+) {
+
+commercial++;
+
+}
+
+if (
+localityMap[entry.locality]
+) {
+
+localityMap[entry.locality]++;
+
+} else {
+
+localityMap[entry.locality] = 1;
+
+}
+
+});
+
+document.getElementById(
+"residentialCount"
+).innerText = residential;
+
+document.getElementById(
+"commercialCount"
+).innerText = commercial;
+
+document.getElementById(
+"todayEntries"
+).innerText = entries.length;
+
+document.getElementById(
+"monthEntries"
+).innerText = entries.length;
+
+document.getElementById(
+"totalEntries"
+).innerText = entries.length;
+
+const localityContainer =
+document.getElementById(
+"localityData"
+);
+
+localityContainer.innerHTML = "";
+
+for (let locality in localityMap) {
+
+localityContainer.innerHTML += `
+
+<div class="analytics-row">
+
+<span>${locality}</span>
+
+<strong>${localityMap[locality]}</strong>
+
+</div>
+
+`;
+
+}
+
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+
+</html>

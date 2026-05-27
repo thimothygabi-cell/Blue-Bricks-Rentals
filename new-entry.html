@@ -1,0 +1,283 @@
+<!-- FULL NEW PROFESSIONAL new-entry.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    New Entry
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  >
+
+</head>
+
+<body>
+
+  <div class="form-container">
+
+    <div class="entry-header">
+
+      <button
+        class="back-btn"
+        onclick="window.location.href='agent-dashboard.html'"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+
+      <h1>
+        New Entry
+      </h1>
+
+    </div>
+
+    <div class="status-row">
+
+      <div class="status-box active-status">
+
+        <i class="fa-solid fa-wifi"></i>
+
+        Active
+
+      </div>
+
+      <div class="status-box offline-status">
+
+        <i class="fa-solid fa-wifi-slash"></i>
+
+        Offline
+
+      </div>
+
+    </div>
+
+    <label>
+      City *
+    </label>
+
+    <input
+      type="text"
+      placeholder="Select City"
+    >
+
+    <label>
+      Owner Name *
+    </label>
+
+    <input
+      type="text"
+      placeholder="Owner Name / N/A"
+    >
+
+    <label>
+  Mobile Number
+</label>
+
+<div class="mobile-box">
+
+  <input
+    type="text"
+    id="mobileNumber"
+    placeholder="Mobile Number"
+  >
+
+  <button
+    class="scan-btn"
+    onclick="scanNumber()"
+  >
+    <i class="fa-solid fa-expand"></i>
+  </button>
+
+</div>
+    <label>
+      Locality *
+    </label>
+
+    <input
+      type="text"
+      placeholder="Search Locality"
+    >
+
+    <label>
+      Sub City
+    </label>
+
+    <input
+      type="text"
+      placeholder="Auto-fills from selection"
+    >
+
+    <label>
+      Category *
+    </label>
+
+    <select>
+
+      <option>
+        Residential
+      </option>
+
+      <option>
+        Commercial
+      </option>
+
+    </select>
+
+    <label>
+      Property Type *
+    </label>
+
+    <select>
+
+      <option>
+        Select Property Type
+      </option>
+
+      <option>
+        Apartment
+      </option>
+
+      <option>
+        Villa
+      </option>
+
+      <option>
+        Office
+      </option>
+
+    </select>
+
+    <label>
+      Preference *
+    </label>
+
+    <select>
+
+      <option>
+        Rent
+      </option>
+
+      <option>
+        Lease
+      </option>
+
+      <option>
+        Sale
+      </option>
+
+    </select>
+
+    <div class="source-box">
+
+      <i class="fa-solid fa-lock"></i>
+
+      Tolet Board - Field
+
+    </div>
+
+    <p class="source-text">
+      Active mode is always from field-captured To-Let boards.
+    </p>
+
+    <label>
+      Photos * (1-10)
+    </label>
+
+    <p class="photo-text">
+      External building photo + To-Let board photo
+    </p>
+
+    <div class="photo-grid">
+
+  <button
+    class="photo-btn"
+    onclick="openCamera()"
+  >
+
+    <i class="fa-solid fa-camera"></i>
+
+    Camera
+
+  </button>
+
+  <button
+    class="photo-btn"
+    onclick="openGallery()"
+  >
+
+    <i class="fa-solid fa-image"></i>
+
+    Gallery
+<div id="photoPreviewContainer"></div>
+
+<p id="photoCount">
+0/10 photos added
+</p>
+  </button>
+
+</div>
+
+    <button
+      class="gps-btn"
+      onclick="captureGPS()"
+    >
+
+      <i class="fa-solid fa-location-arrow"></i>
+
+      Capture GPS Location
+
+    </button>
+
+    <button
+      class="submit-btn"
+      onclick="submitEntry()"
+    >
+
+      <i class="fa-solid fa-circle-check"></i>
+
+      Submit Entry
+
+    </button>
+
+  </div>
+
+  <input
+    type="file"
+    id="galleryInput"
+    accept="image/*"
+    hidden
+  >
+
+  <video
+    id="video"
+    autoplay
+    playsinline
+  ></video>
+
+  <canvas id="canvas"></canvas>
+
+  <img id="preview">
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
